@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="天津老津衛茉莉花茶品牌微信小程序产品设计方案交付门户——涵盖整体架构、全量功能、8大高保真小程序页面交互原型、能力边界与运营实战手册。" />
+  <title>老津衛茉莉花茶 · 微信小程序产品设计方案 V1.0</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2210%22%20fill%3D%22%23A83B2E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23F7F4EC%22%20stroke-width%3D%222%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%2243%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F7F4EC%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20font-family%3D%22serif%22%3E%E8%80%81%3C%2Ftext%3E%3Ctext%20x%3D%2243%22%20y%3D%2249%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F7F4EC%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20font-family%3D%22serif%22%3E%E6%B4%A5%3C%2Ftext%3E%3Ctext%20x%3D%2221%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F7F4EC%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20font-family%3D%22serif%22%3E%E8%A1%9B%3C%2Ftext%3E%3Ctext%20x%3D%2221%22%20y%3D%2249%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F7F4EC%22%20font-size%3D%2216%22%20font-weight%3D%22600%22%20font-family%3D%22serif%22%3E%E8%8C%B6%3C%2Ftext%3E%3C%2Fsvg%3E" />
+  <link rel="stylesheet" href="./css/theme.css" />
+</head>
+<body data-view-mode="full">
+  <!-- 顶部固定报头 -->
+  <header id="ljw-header" class="ljw-header" role="banner">
+    <div class="ljw-header-inner">
+      <div class="ljw-header-left">
+        <button
+          id="ljw-mobile-menu-btn"
+          class="ljw-mobile-menu-btn"
+          type="button"
+          aria-label="打开章节导航目录"
+          aria-expanded="false"
+          aria-controls="ljw-sidebar"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#section-overview" class="ljw-brand-lockup" aria-label="老津衛方案首页">
+          <!-- 老津衛 朱砂印章 SVG -->
+          <span class="ljw-seal-wrap" aria-hidden="true">
+            <svg class="ljw-seal-svg" viewBox="0 0 56 56" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="52" height="52" rx="7" fill="#A83B2E" />
+              <rect x="5" y="5" width="46" height="46" rx="5" fill="none" stroke="#F7F4EC" stroke-width="1.2" stroke-opacity="0.72" />
+              <!-- 传统四字印排布：右列「老津」、左列「衛印」 -->
+              <text x="38" y="24" text-anchor="middle" fill="#F7F4EC" font-size="16" font-weight="700" font-family="Songti SC, STSong, Noto Serif SC, SimSun, serif">老</text>
+              <text x="38" y="43" text-anchor="middle" fill="#F7F4EC" font-size="16" font-weight="700" font-family="Songti SC, STSong, Noto Serif SC, SimSun, serif">津</text>
+              <text x="18" y="24" text-anchor="middle" fill="#F7F4EC" font-size="16" font-weight="700" font-family="Songti SC, STSong, Noto Serif SC, SimSun, serif">衛</text>
+              <text x="18" y="43" text-anchor="middle" fill="#F7F4EC" font-size="14" font-weight="600" fill-opacity="0.92" font-family="Songti SC, STSong, Noto Serif SC, SimSun, serif">茶</text>
+            </svg>
+          </span>
+          <span class="ljw-brand-titles">
+            <span class="ljw-brand-title-row">
+              <strong class="ljw-brand-main">天津老津衛茉莉花茶 · 微信小程序产品设计方案</strong>
+              <span class="ljw-version-badge">V1.0 交付版</span>
+            </span>
+            <span class="ljw-brand-sub">天津市非遗「茉莉花茶拼配技艺」 · 传承人张津生 · 「北方第一香」数字底座</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="ljw-header-right">
+        <div id="ljw-mode-switcher" class="ljw-mode-switcher" role="group" aria-label="视图模式切换">
+          <button
+            type="button"
+            class="ljw-mode-btn is-active"
+            data-mode="full"
+            aria-pressed="true"
+            title="显示全量产品架构、技术中台与业务规则"
+          >
+            <span class="ljw-mode-dot"></span>
+            <span>完整评审模式</span>
+          </button>
+          <button
+            type="button"
+            class="ljw-mode-btn"
+            data-mode="ops"
+            aria-pressed="false"
+            title="隐藏底层技术细节，突出运营玩法与实操抓手"
+          >
+            <span class="ljw-mode-dot"></span>
+            <span>运营宣讲模式</span>
+          </button>
+        </div>
+
+        <button
+          id="ljw-print-btn"
+          class="ljw-print-btn"
+          type="button"
+          title="打印方案或导出为 PDF 文档"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>打印 / 导出 PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端抽屉遮罩 -->
+  <div id="ljw-drawer-backdrop" class="ljw-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- 主体框架：左侧固定目录 + 右侧主文档流 -->
+  <div class="ljw-layout">
+    <aside id="ljw-sidebar" class="ljw-sidebar" aria-label="方案章节导航目录">
+      <div class="ljw-sidebar-inner">
+        <div class="ljw-sidebar-mobile-head">
+          <span class="ljw-sidebar-mobile-title">方案导航目录</span>
+          <button id="ljw-drawer-close-btn" class="ljw-drawer-close-btn" type="button" aria-label="关闭导航目录">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 方案核心指标概览卡 -->
+        <div class="ljw-sidebar-metrics" aria-label="方案核心指标概览">
+          <div class="ljw-sidebar-metrics-head">
+            <span class="ljw-metrics-kicker">方案全景规格</span>
+            <span class="ljw-badge ljw-badge--gold">津韵茶社 · O2O</span>
+          </div>
+          <div class="ljw-metrics-grid">
+            <div class="ljw-metric-chip">
+              <strong>7大</strong>
+              <span>业务域</span>
+            </div>
+            <div class="ljw-metric-chip">
+              <strong>8大</strong>
+              <span>核心小程序页面</span>
+            </div>
+            <div class="ljw-metric-chip">
+              <strong>4级</strong>
+              <span>会员体系</span>
+            </div>
+            <div class="ljw-metric-chip">
+              <strong>2级</strong>
+              <span>合规分销</span>
+            </div>
+            <div class="ljw-metric-chip ljw-metric-chip--wide">
+              <strong>MVP + 2期演进</strong>
+              <span>一期闭环 → 二期增长 → 三期全域</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 动态章节导航容器 -->
+        <nav id="ljw-toc-nav" class="ljw-toc-nav" aria-label="章节列表">
+          <!-- 由 js/app.js 动态填充开篇概览及 5 大篇章 -->
+        </nav>
+
+        <!-- 侧边栏底部品牌背书注记 -->
+        <div class="ljw-sidebar-footer">
+          <div class="ljw-sidebar-heritage">
+            <span class="ljw-heritage-dot"></span>
+            <span>40+ 非遗拼配配方 · 2018 达沃斯会议用茶 · 天津礼物 · 奥凯航空 · 棉.tea</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="ljw-main" class="ljw-main" role="main">
+      <!-- 宣讲模式顶部提示条（仅在 body[data-view-mode="ops"] 时显现） -->
+      <div id="ljw-ops-banner" class="ljw-ops-banner" role="status" aria-live="polite">
+        <div class="ljw-ops-banner-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="ljw-ops-banner-text">
+          <strong>当前处于「运营宣讲模式」：</strong>
+          <span>已自动收敛底层技术中台实现细节，高亮呈现业务玩法、会员/分销转化抓手与运营实战剧本；如需查看完整技术架构与风控红线，请切换回「完整评审模式」。</span>
+        </div>
+      </div>
+
+      <!-- 开篇执行摘要卡片（品牌数字底座概览） -->
+      <section id="section-overview" class="ljw-exec-section" aria-labelledby="exec-summary-title">
+        <div class="ljw-exec-card">
+          <div class="ljw-exec-watermark" aria-hidden="true">
+            <svg viewBox="0 0 180 180" width="180" height="180" xmlns="http://www.w3.org/2000/svg">
+              <!-- 极简茉莉花瓣与茶叶纹样水印 -->
+              <circle cx="90" cy="90" r="76" fill="none" stroke="#2E6B56" stroke-width="0.8" stroke-dasharray="4 4" stroke-opacity="0.22" />
+              <circle cx="90" cy="90" r="62" fill="none" stroke="#B68F4C" stroke-width="0.6" stroke-opacity="0.24" />
+              <path d="M90 36 C103 58, 103 78, 90 90 C77 78, 77 58, 90 36 Z" fill="#2E6B56" fill-opacity="0.06" />
+              <path d="M144 90 C122 103, 102 103, 90 90 C102 77, 122 77, 144 90 Z" fill="#2E6B56" fill-opacity="0.06" />
+              <path d="M90 144 C77 122, 77 102, 90 90 C103 102, 103 122, 90 144 Z" fill="#2E6B56" fill-opacity="0.06" />
+              <path d="M36 90 C58 77, 78 77, 90 90 C78 103, 58 103, 36 90 Z" fill="#2E6B56" fill-opacity="0.06" />
+              <path d="M128 52 C119 74, 105 84, 90 90 C96 75, 106 61, 128 52 Z" fill="#B68F4C" fill-opacity="0.07" />
+              <path d="M128 128 C106 119, 96 105, 90 90 C105 96, 119 106, 128 128 Z" fill="#B68F4C" fill-opacity="0.07" />
+              <path d="M52 128 C61 106, 75 96, 90 90 C84 105, 74 119, 52 128 Z" fill="#B68F4C" fill-opacity="0.07" />
+              <path d="M52 52 C74 61, 84 75, 90 90 C75 84, 61 74, 52 52 Z" fill="#B68F4C" fill-opacity="0.07" />
+              <circle cx="90" cy="90" r="8" fill="#B68F4C" fill-opacity="0.16" />
+            </svg>
+          </div>
+
+          <div class="ljw-exec-top">
+            <div class="ljw-exec-badges">
+              <span class="ljw-badge ljw-badge--crimson">天津非遗 · 茉莉花茶拼配技艺</span>
+              <span class="ljw-badge ljw-badge--gold">传承人张津生 · 40+ 配方</span>
+              <span class="ljw-badge ljw-badge--jade">风味定位：北方第一香 · 杀口</span>
+            </div>
+            <div class="ljw-exec-honors">
+              <span>2018 达沃斯会议用茶</span>
+              <span class="ljw-sep">·</span>
+              <span>「天津礼物」入选品牌</span>
+              <span class="ljw-sep">·</span>
+              <span>奥凯航空跨界合作</span>
+              <span class="ljw-sep">·</span>
+              <span>棉3联名「棉.tea」</span>
+            </div>
+          </div>
+
+          <h1 id="exec-summary-title" class="ljw-exec-title">
+            品牌数字底座执行摘要：让「北方第一香」直连每一位爱茶人
+          </h1>
+          <p class="ljw-exec-lead">
+            以微信小程序为中枢，打通「非遗拼配文化内容种草 — 全渠道购茶与门店自提 — 五大道茶社/御品轩雅间预约 — 非遗沙龙体验 — 四级会员储值 — 津卫茶使合规分销」全链路 O2O 闭环，让百年津味非遗在数字时代完成“可感知、可品饮、可带走、可传播”的价值跃迁。
+          </p>
+
+          <!-- 为什么做 / 服务谁 / 核心KPI北极星 -->
+          <div class="ljw-exec-pillars ljw-grid-3">
+            <article class="ljw-pillar-card">
+              <div class="ljw-pillar-head">
+                <span class="ljw-pillar-num">壹</span>
+                <div>
+                  <h3>为什么做（破局关键）</h3>
+                  <span class="ljw-pillar-en">Strategic Rationale</span>
+                </div>
+              </div>
+              <ul class="ljw-pillar-list">
+                <li><strong>打破线下体验与线上复购断层：</strong>五大道茶社、御品轩旗舰馆体验虽好，但散客离店后难触达；小程序让店内品茗一键转为商城复购与储值沉淀。</li>
+                <li><strong>非遗高附加值精准表达：</strong>用张津生40+拼配配方、窨次溯源与风味雷达把「浓香耐泡、杀口」讲透，支撑「上合礼叙·津门香针」「直沽香针」等高端礼赠溢价。</li>
+                <li><strong>激活老字号年轻化与私域裂变：</strong>以「一周茶饮」「棉.tea」和相声茶会破圈，再用合规二级分销让老客成为「津卫茶使」。</li>
+              </ul>
+            </article>
+
+            <article class="ljw-pillar-card">
+              <div class="ljw-pillar-head">
+                <span class="ljw-pillar-num">贰</span>
+                <div>
+                  <h3>服务谁（四类核心客群）</h3>
+                  <span class="ljw-pillar-en">Target Personas</span>
+                </div>
+              </div>
+              <ul class="ljw-pillar-list">
+                <li><strong>老天津卫口粮熟客：</strong>高频复购「满天星高碎」「传统高碎」，偏好下单门店自提、储值赠礼与便捷回购。</li>
+                <li><strong>高端礼赠与政商客群：</strong>采购「天津礼物」礼盒与「直沽厅/海河阁」雅间商务茶叙，看重品牌背书与送礼体验。</li>
+                <li><strong>年轻便携与文旅尝鲜客：</strong>因「棉.tea」、达沃斯同款或五大道打卡入局，从「一周茶饮」7日装逐步转化为正价会员。</li>
+                <li><strong>津卫茶使与门店茶艺师：</strong>茶使依托带参海报与T+7清结算合规推广；店员通过扫码核销端串联线下自提、约座与活动签到。</li>
+              </ul>
+            </article>
+
+            <article class="ljw-pillar-card ljw-ops-focus">
+              <div class="ljw-pillar-head">
+                <span class="ljw-pillar-num">叁</span>
+                <div>
+                  <h3>核心 KPI 北极星</h3>
+                  <span class="ljw-pillar-en">North Star Metrics</span>
+                </div>
+              </div>
+              <div class="ljw-kpi-box">
+                <div class="ljw-kpi-northstar">
+                  <span class="ljw-kpi-label">第一北极星指标</span>
+                  <strong>私域年活跃会员复购 GMV 与 LTV 提升</strong>
+                </div>
+                <div class="ljw-kpi-subgrid">
+                  <div class="ljw-kpi-mini">
+                    <span>口粮茶复购率</span>
+                    <strong>&ge; 38% <small>(90天)</small></strong>
+                  </div>
+                  <div class="ljw-kpi-mini">
+                    <span>O2O 到店核销率</span>
+                    <strong>&ge; 88% <small>(自提/约座)</small></strong>
+                  </div>
+                  <div class="ljw-kpi-mini">
+                    <span>会员储值渗透</span>
+                    <strong>&ge; 25% <small>(Lv.2+客群)</small></strong>
+                  </div>
+                  <div class="ljw-kpi-mini">
+                    <span>茶使裂变占比</span>
+                    <strong>15%–22% <small>(合规二级)</small></strong>
+                  </div>
+                </div>
+              </div>
+              <p class="ljw-tech-detail ljw-kpi-tech-note">
+                技术埋点支撑：依托统一订单中心、会员积分账本与微信订阅消息唤醒事件流，实现「下单—核销—复购—分销归因」全链路闭环归集。
+              </p>
+            </article>
+          </div>
+
+          <!-- 方案核心数字底座条 -->
+          <div class="ljw-exec-strip">
+            <div class="ljw-strip-item">
+              <span class="ljw-strip-num">7 大业务域</span>
+              <span class="ljw-strip-desc">品牌非遗 / 全渠道商城 / 茶社预约 / 活动沙龙 / 会员储值 / 优惠营销 / 合规分销（+支撑底座）</span>
+            </div>
+            <div class="ljw-strip-item">
+              <span class="ljw-strip-num">8 大核心页面</span>
+              <span class="ljw-strip-desc">首页聚合 / 茶坊商详 / 雅间约座 / 活动报名 / 会员等级 / 领券演算 / 茶使分销 / 店员核销台</span>
+            </div>
+            <div class="ljw-strip-item">
+              <span class="ljw-strip-num">4 级会员 × 2 级分销</span>
+              <span class="ljw-strip-desc">初见茶客 → 津门雅士 → 窨香知音 → 津卫茶主；严守一级直推 + 二级管理奖红线</span>
+            </div>
+            <div class="ljw-strip-item">
+              <span class="ljw-strip-num">MVP + 2 期演进</span>
+              <span class="ljw-strip-desc">Phase 1 交易与预约闭环 → Phase 2 会员储值裂变深化 → Phase 3 多仓企微全域联动</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5大核心篇章模块挂载容器 -->
+      <div id="ljw-sections-root" class="ljw-sections-root"></div>
+
+      <!-- 页脚 -->
+      <footer class="ljw-footer" role="contentinfo">
+        <div class="ljw-footer-inner">
+          <div class="ljw-footer-brand">
+            <strong>天津「老津衛」茉莉花茶 · 微信小程序产品设计方案（V1.0）</strong>
+            <p>天津市非物质文化遗产「茉莉花茶拼配技艺」 · 五大道茶社 &amp; 御品轩旗舰馆 · 宣纸津韵数字交付文档</p>
+          </div>
+          <div class="ljw-footer-meta">
+            <span>支持双击本地离线浏览（file://）与一键打印导出 PDF</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 全局回到顶部按钮 -->
+  <button
+    id="ljw-back-to-top"
+    class="ljw-back-to-top"
+    type="button"
+    aria-label="回到页面顶部"
+    title="回到顶部"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+    <span>顶部</span>
+  </button>
+
+  <!-- 严格按约定顺序加载模块与主控脚本 -->
+  <script>window.LJW_MODULES = window.LJW_MODULES || {};</script>
+  <script src="./js/section-architecture.js"></script>
+  <script src="./js/section-features.js"></script>
+  <script src="./js/section-mockups.js"></script>
+  <script src="./js/section-boundaries.js"></script>
+  <script src="./js/section-operations.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
