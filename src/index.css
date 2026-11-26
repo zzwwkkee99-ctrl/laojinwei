@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Heritage Tea Boutique (WeChat Mini Program & Portal) */
+  --color-xuan: #F8F6F1;
+  --color-xuan-warm: #EFEBE1;
+  --color-paper-border: #E6E0D4;
+  --color-ink: #162B25;
+  --color-ink-dark: #0F1E1A;
+  --color-text-main: #1A2622;
+  --color-text-muted: #56655F;
+  --color-jade: #25604D;
+  --color-jade-soft: #EAF2EE;
+  --color-gold: #A98140;
+  --color-gold-soft: #F7F1E4;
+  --color-vermilion: #A83B2E;
+  --color-vermilion-soft: #FAEEEC;
+
+  /* Enterprise Operations Console (Web Admin) */
+  --color-admin-canvas: #F5F6F4;
+  --color-admin-sidebar: #11201B;
+  --color-admin-border: #E3E6E2;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F8F6F1;
+    color: #1A2622;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F8F6F1;
+    color: #1A2622;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid #25604D;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-heritage {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Tactile button press for touch & desktop controls */
+.press-tactile:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Subtle single-elevation cards */
+.card-boutique {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(22, 43, 37, 0.085);
+  box-shadow: 0 2px 10px -3px rgba(22, 43, 37, 0.05);
+}
+
+.card-admin {
+  background-color: #FFFFFF;
+  border: 1px solid #E3E6E2;
+  box-shadow: 0 1px 2px rgba(17, 32, 27, 0.03);
+}
+
+/* Loading skeleton shimmer */
+@keyframes ljw-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #ECE9E1 25%, #F6F4EE 50%, #ECE9E1 75%);
+  background-size: 200% 100%;
+  animation: ljw-shimmer 1.5s infinite linear;
+}
+
+/* Refined scrollbars */
+.wx-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.wx-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wx-scroll::-webkit-scrollbar-thumb {
+  background: rgba(22, 43, 37, 0.16);
+  border-radius: 9999px;
+}
+
+.wx-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 43, 37, 0.28);
+}

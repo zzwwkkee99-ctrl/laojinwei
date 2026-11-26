@@ -1,0 +1,5 @@
+{
+  "name": "老津衛茉莉花茶 · 全渠道数字化系统",
+  "description": "天津非遗「老津衛」茉莉花茶全渠道 O2O 数字化系统 MVP，集成微信端（C端小程序与门店核销工作台）、Web 运营管理后台与 Node.js + SQLite 事务中台。",
+  "requestFramePermissions": []
+}
